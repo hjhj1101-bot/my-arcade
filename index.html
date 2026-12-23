@@ -4,130 +4,171 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>내 작품 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 공통 메뉴 (모든 페이지 같음) -->
+  <!-- 공통 메뉴 (모든 페이지 같음, index.html에서는 style.css가 네온 스타일로 덮어씀) -->
   <div class="site-header">
     <div class="site-garland"></div>
     <nav class="site-inner" aria-label="사이트 메뉴">
-      <a class="site-logo" href="#about">🎄 <span class="txt">나의 <b>작품집</b></span></a>
+      <a class="site-logo" href="#about">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 7h10a5 5 0 0 1 5 5v1.5a3.5 3.5 0 0 1-6.2 2.2L14.5 14h-5l-1.3 1.7A3.5 3.5 0 0 1 2 13.5V12a5 5 0 0 1 5-5z"/>
+            <path d="M7 10v3M5.5 11.5h3"/>
+            <circle cx="16" cy="10.5" r=".6" fill="currentColor"/>
+            <circle cx="17.8" cy="12.5" r=".6" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="txt">나의 <b>작품집</b></span>
+      </a>
       <ul>
         <li><a href="#about">소개</a></li>
         <li><a href="#works">작품</a></li>
         <li><a href="#guestbook">방명록</a></li>
-        <li><a href="first-test/intro.html">자기소개 페이지</a></li>
+        <li><a class="nav-outline" href="first-test/intro.html">자기소개 페이지</a></li>
       </ul>
     </nav>
   </div>
 
-  <main class="wrap">
+  <main>
     <!-- 소개 -->
-    <section id="about">
-      <div class="hero">
-        <div class="avatar">🧑‍💻</div>
-        <div>
+    <section id="about" class="hero-band">
+      <div class="wrap hero">
+        <div class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+            <rect x="8" y="14" width="32" height="22" rx="6" stroke="#22E4FF" stroke-width="2.5"/>
+            <circle cx="18" cy="25" r="3" fill="#FF3DA6"/>
+            <circle cx="30" cy="25" r="3" fill="#B6FF3B"/>
+            <path d="M24 8v6" stroke="#22E4FF" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="7" r="2.5" fill="#FF3DA6"/>
+          </svg>
+        </div>
+        <div class="hero-text">
           <span class="badge">비개발자 · AI 자동화 학습 중</span>
           <h1>AI와 함께 <em>직접 만들어 본</em> 작품들을 모았어요</h1>
           <p>반복되는 일은 AI에게 맡기고, 더 가치 있는 일에 집중하고 싶은 직장인입니다.
              코드를 몰라도 Claude와 대화하며 게임과 3D 공간을 하나씩 만들어 보고 있어요.</p>
-          <div class="tags">
-            <span>⚙️ 업무 자동화</span>
-            <span>💬 AI 프롬프트 활용</span>
-            <span>🌱 노코드 도구</span>
-            <span>🎮 웹 게임 · 3D</span>
-          </div>
+          <ul class="tags" aria-label="관심 분야">
+            <li class="c-lime">⚙️ 업무 자동화</li>
+            <li class="c-cyan">💬 AI 프롬프트 활용</li>
+            <li class="c-pink">🌱 노코드 도구</li>
+            <li>🎮 웹 게임 · 3D</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 작품 카드 -->
-    <section id="works">
-      <div class="eyebrow">WORKS</div>
-      <h2>작품 3개</h2>
-      <p class="lead">카드를 누르면 작품이 새 탭에서 열려요.</p>
+    <div class="wrap">
+      <!-- 작품 카드 -->
+      <section id="works">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">WORKS <span>// 03</span></div>
+            <h2>작품 3개</h2>
+          </div>
+          <p class="lead">카드를 누르면 작품이 새 탭에서 열려요.</p>
+        </div>
 
-      <div class="cards">
-        <a class="card" href="my-arcade/game.html" target="_blank" rel="noopener">
-          <div class="thumb t-game" aria-hidden="true">
-            <div class="bricks">
-              <i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i>
-              <i style="background:#f4a259"></i><i style="background:#f4a259"></i><i></i><i style="background:#f4a259"></i><i style="background:#f4a259"></i><i style="background:#f4a259"></i>
-              <i style="background:#8cd790"></i><i></i><i style="background:#8cd790"></i><i style="background:#8cd790"></i><i></i><i style="background:#8cd790"></i>
+        <div class="cards">
+          <a class="card a-pink" href="my-arcade/game.html" target="_blank" rel="noopener">
+            <div class="thumb t-game" aria-hidden="true">
+              <div class="bricks">
+                <i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i>
+                <i class="l"></i><i class="l"></i><i></i><i class="l"></i><i class="l"></i>
+                <i class="c"></i><i></i><i class="c"></i><i class="c"></i><i></i>
+              </div>
+              <div class="ball"><span class="trail"></span><span class="dot"></span></div>
+              <div class="paddle"></div>
             </div>
-            <div class="ball"></div>
-            <div class="paddle"></div>
-          </div>
-          <div class="card-body">
-            <span class="card-type">2D 게임</span>
-            <h3>벽돌깨기</h3>
-            <p>눈 내리는 밤하늘 아래에서 즐기는 벽돌깨기. 혼자 또는 친구와 둘이 협동해서 벽돌을 모두 깨 보세요.</p>
-            <div class="features"><span>1인 · 2인 협동</span><span>아이템</span><span>멀티볼 · 불꽃 공</span></div>
-            <span class="go">플레이하기 →</span>
-          </div>
-        </a>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-type">2D 게임</span>
+                <svg class="ext" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </div>
+              <h3>벽돌깨기</h3>
+              <p>눈 내리는 밤하늘 아래에서 즐기는 벽돌깨기. 혼자 또는 친구와 둘이 협동해서 벽돌을 모두 깨 보세요.</p>
+              <div class="features"><span>1인 · 2인 협동</span><span>아이템</span><span>멀티볼 · 불꽃 공</span></div>
+              <span class="go">플레이하기 →</span>
+            </div>
+          </a>
 
-        <a class="card" href="my-arcade/home-3d.html" target="_blank" rel="noopener">
-          <div class="thumb t-home" aria-hidden="true">
-            <div class="room"><i></i><i></i><i></i></div>
-            <div class="pin">📍</div>
-          </div>
-          <div class="card-body">
-            <span class="card-type">3D 공간</span>
-            <h3>우리 집 3D 투어</h3>
-            <p>우리 집을 3D로 옮겨 놓았어요. 왼쪽 패널에서 방을 누르면 카메라가 그 방으로 이동해요.</p>
-            <div class="features"><span>Three.js</span><span>방별 이동</span><span>인테리어</span></div>
-            <span class="go">둘러보기 →</span>
-          </div>
-        </a>
+          <a class="card a-cyan" href="my-arcade/home-3d.html" target="_blank" rel="noopener">
+            <div class="thumb t-home" aria-hidden="true">
+              <div class="plan"><i></i><i class="lit"></i><i></i><i class="wide"></i><i></i></div>
+              <div class="pin"><span class="head"></span><span class="stem"></span></div>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-type">3D 공간</span>
+                <svg class="ext" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </div>
+              <h3>우리 집 3D 투어</h3>
+              <p>우리 집을 3D로 옮겨 놓았어요. 왼쪽 패널에서 방을 누르면 카메라가 그 방으로 이동해요.</p>
+              <div class="features"><span>Three.js</span><span>방별 이동</span><span>인테리어</span></div>
+              <span class="go">둘러보기 →</span>
+            </div>
+          </a>
 
-        <a class="card" href="3d실습/world.html" target="_blank" rel="noopener">
-          <div class="thumb t-world" aria-hidden="true">
-            <div class="tree" style="left:18px"></div>
-            <div class="tree" style="left:52px; transform:scale(.8); transform-origin:bottom"></div>
-            <div class="cabin"></div>
-            <div class="pond"></div>
-            <div class="kid k1"></div>
-            <div class="kid k2"></div>
-          </div>
-          <div class="card-body">
-            <span class="card-type">3D 월드</span>
-            <h3>어린이들의 술래잡기</h3>
-            <p>나무와 연못, 꽃밭이 있는 숲속 공터. 빨간 고깔모자를 쓴 술래와 아이들이 잡기 놀이를 해요.</p>
-            <div class="features"><span>Three.js</span><span>잡기 놀이 AI</span><span>연못 · 꽃밭</span></div>
-            <span class="go">구경하기 →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- 방명록 -->
-    <section id="guestbook">
-      <div class="eyebrow">GUESTBOOK</div>
-      <h2>방명록</h2>
-      <p class="lead">작품을 보고 느낀 점을 남겨 주세요. 따뜻한 한마디가 큰 힘이 돼요!</p>
-
-      <div class="guestbook">
-        <form id="gb-form">
-          <label for="nick">닉네임</label>
-          <input id="nick" maxlength="20" placeholder="예) 산타할아버지" required>
-          <label for="msg">소감</label>
-          <textarea id="msg" maxlength="300" placeholder="어떤 작품이 제일 재미있었나요?" required></textarea>
-          <div class="count"><span id="msg-count">0</span> / 300</div>
-          <button type="submit">남기기 ✍️</button>
-          <p class="note">방명록은 이 브라우저에 저장돼요.</p>
-        </form>
-
-        <div class="entries-box">
-          <div class="entries-head">
-            <h3>남겨진 이야기</h3>
-            <span id="entry-total">0개</span>
-          </div>
-          <ul id="entries"></ul>
+          <a class="card a-violet" href="3d실습/world.html" target="_blank" rel="noopener">
+            <div class="thumb t-world" aria-hidden="true">
+              <div class="trees"><i></i><i class="sm"></i></div>
+              <div class="cabin"><span class="roof"></span><span class="body"><span class="win"></span></span></div>
+              <div class="pond"></div>
+              <span class="tagger"></span>
+              <span class="kid"></span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-type">3D 월드</span>
+                <svg class="ext" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </div>
+              <h3>어린이들의 술래잡기</h3>
+              <p>나무와 연못, 꽃밭이 있는 숲속 공터. 빨간 고깔모자를 쓴 술래와 아이들이 잡기 놀이를 해요.</p>
+              <div class="features"><span>Three.js</span><span>잡기 놀이 AI</span><span>연못 · 꽃밭</span></div>
+              <span class="go">구경하기 →</span>
+            </div>
+          </a>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- 방명록 -->
+      <section id="guestbook">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">GUESTBOOK</div>
+            <h2>방명록</h2>
+          </div>
+          <p class="lead">작품을 보고 느낀 점을 남겨 주세요. 따뜻한 한마디가 큰 힘이 돼요!</p>
+        </div>
+
+        <div class="guestbook">
+          <form id="gb-form">
+            <label for="nick">닉네임</label>
+            <input id="nick" maxlength="20" placeholder="예) 산타할아버지" required>
+            <div class="label-row">
+              <label for="msg">소감</label>
+              <span class="count"><span id="msg-count">0</span> / 300</span>
+            </div>
+            <textarea id="msg" maxlength="300" placeholder="어떤 작품이 제일 재미있었나요?" required></textarea>
+            <button type="submit">남기기 ✍️</button>
+            <p class="note">방명록은 이 브라우저에 저장돼요.</p>
+          </form>
+
+          <div class="entries-box">
+            <div class="entries-head">
+              <h3>남겨진 이야기</h3>
+              <span id="entry-total">0개</span>
+            </div>
+            <ul id="entries"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>© 2026 · AI 자동화를 배우는 중 · Merry Christmas ✨</footer>
