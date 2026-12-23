@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>안녕하세요, 클로드코드!</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #c8e6c9;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+    h1 {
+      margin: 0;
+      padding: 0 1rem;
+      font-size: clamp(2rem, 8vw, 6rem);
+      color: #333;
+      text-align: center;
+    }
+    .clock-wrap {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .analog {
+      width: clamp(140px, 22vw, 240px);
+      height: auto;
+      filter: drop-shadow(0 6px 12px rgba(27, 94, 32, 0.25));
+    }
+    .face { fill: #fff; stroke: #2e7d32; stroke-width: 4; }
+    .tick { stroke: #81c784; stroke-width: 2; stroke-linecap: round; }
+    .tick.major { stroke: #2e7d32; stroke-width: 4; }
+    .hand { stroke-linecap: round; }
+    .hour { stroke: #1b5e20; stroke-width: 6; }
+    .minute { stroke: #388e3c; stroke-width: 4; }
+    .second { stroke: #e57373; stroke-width: 2; }
+    .center { fill: #1b5e20; }
+    #digital {
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.6);
+      color: #1b5e20;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <h1>안녕하세요, 클로드코드!</h1>
+  <div class="clock-wrap">
+    <svg class="analog" viewBox="0 0 200 200" role="img" aria-label="현재 시간">
+      <circle class="face" cx="100" cy="100" r="94" />
+      <g id="ticks"></g>
+      <line id="hour" class="hand hour" x1="100" y1="100" x2="100" y2="55" />
+      <line id="minute" class="hand minute" x1="100" y1="100" x2="100" y2="35" />
+      <line id="second" class="hand second" x1="100" y1="115" x2="100" y2="25" />
+      <circle class="center" cx="100" cy="100" r="5" />
+    </svg>
+    <div id="digital"></div>
+  </div>
+  <script>
+    const ticks = document.getElementById("ticks");
+    for (let i = 0; i < 60; i++) {
+      const major = i % 5 === 0;
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", 100);
+      line.setAttribute("y1", major ? 14 : 18);
+      line.setAttribute("x2", 100);
+      line.setAttribute("y2", 24);
+      line.setAttribute("class", major ? "tick major" : "tick");
+      line.setAttribute("transform", `rotate(${i * 6} 100 100)`);
+      ticks.appendChild(line);
+    }
+
+    const hourHand = document.getElementById("hour");
+    const minuteHand = document.getElementById("minute");
+    const secondHand = document.getElementById("second");
+    const digital = document.getElementById("digital");
+
+    function updateClock() {
+      const now = new Date();
+      const s = now.getSeconds();
+      const m = now.getMinutes() + s / 60;
+      const h = (now.getHours() % 12) + m / 60;
+      hourHand.setAttribute("transform", `rotate(${h * 30} 100 100)`);
+      minuteHand.setAttribute("transform", `rotate(${m * 6} 100 100)`);
+      secondHand.setAttribute("transform", `rotate(${s * 6} 100 100)`);
+      digital.textContent = now.toLocaleTimeString("ko-KR");
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

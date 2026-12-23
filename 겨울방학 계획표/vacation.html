@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>겨울방학 계획표</title>
+<style>
+  :root {
+    --bg: #eef4fb;
+    --card: #ffffff;
+    --ink: #1f2d3d;
+    --muted: #6b7c93;
+    --line: #d9e3ef;
+    --accent: #2f6fb3;
+    --accent-soft: #e3eefa;
+    --study: #dbeafe;
+    --exercise: #dcfce7;
+    --hobby: #fef3c7;
+    --rest: #f3e8ff;
+    --life: #fde2e4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #2f6fb3, #5a9bd8);
+    color: #fff;
+    padding: 40px 20px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header h1 { margin: 0 0 6px; font-size: 2.2rem; letter-spacing: -0.5px; }
+  header p { margin: 0; opacity: 0.9; }
+  .snow { position: absolute; top: -10px; color: #fff; opacity: 0.7; pointer-events: none; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(260px); } }
+
+  main { max-width: 1080px; margin: -32px auto 40px; padding: 0 16px; position: relative; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(31, 45, 61, 0.06);
+  }
+  .card h2 { margin: 0 0 14px; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+  .card h2 small { font-weight: normal; color: var(--muted); font-size: 0.85rem; }
+
+  /* 기간 & D-day */
+  .period { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .period label { color: var(--muted); font-size: 0.9rem; margin-right: 6px; }
+  .period input[type=date] { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat { background: var(--accent-soft); border-radius: 10px; padding: 10px 16px; text-align: center; min-width: 110px; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--accent); }
+  .stat span { font-size: 0.8rem; color: var(--muted); }
+  .bar { height: 10px; background: var(--line); border-radius: 99px; margin-top: 16px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width 0.4s; }
+
+  /* 목표 */
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .goal { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .goal h3 { margin: 0 0 8px; font-size: 1rem; }
+  .goal ul { margin: 0; padding-left: 18px; color: var(--ink); }
+  .goal li { margin: 2px 0; }
+
+  /* 하루 일과표 */
+  .day-wrap { display: grid; grid-template-columns: 1fr 260px; gap: 20px; }
+  table { width: 100%; border-collapse: collapse; }
+  .timetable td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .timetable td:first-child { width: 120px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 99px; margin-left: 6px; color: #334; }
+  .t-study { background: var(--study); }
+  .t-exercise { background: var(--exercise); }
+  .t-hobby { background: var(--hobby); }
+  .t-rest { background: var(--rest); }
+  .t-life { background: var(--life); }
+  .legend { display: flex; flex-direction: column; gap: 8px; }
+  .legend .row { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+  .legend .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; margin-right: 8px; vertical-align: -2px; }
+  .donut { width: 180px; height: 180px; margin: 0 auto 14px; border-radius: 50%; position: relative; }
+  .donut::after { content: "24시간"; position: absolute; inset: 40px; background: #fff; border-radius: 50%; display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; }
+
+  /* 주간 계획 */
+  .weekly { overflow-x: auto; }
+  .weekly table { min-width: 720px; }
+  .weekly th, .weekly td { border: 1px solid var(--line); padding: 8px; text-align: center; font-size: 0.9rem; vertical-align: middle; }
+  .weekly th { background: var(--accent-soft); }
+  .weekly th.sat { color: #2f6fb3; }
+  .weekly th.sun { color: #d14343; }
+  .weekly td:first-child { background: #f7fafd; font-weight: bold; white-space: nowrap; }
+  .weekly td[contenteditable]:focus { outline: 2px solid var(--accent); background: #fffef5; }
+
+  /* 체크리스트 */
+  .todo-add { display: flex; gap: 8px; margin-bottom: 12px; }
+  .todo-add input, .todo-add select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  .todo-add input { flex: 1; }
+  button { padding: 8px 14px; border: 0; background: var(--accent); color: #fff; border-radius: 8px; font: inherit; cursor: pointer; }
+  button:hover { filter: brightness(1.08); }
+  button.ghost { background: transparent; color: var(--muted); padding: 2px 8px; }
+  button.ghost:hover { color: #d14343; }
+  .todo-list { list-style: none; margin: 0; padding: 0; }
+  .todo-list li { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+  .todo-list li.done .txt { text-decoration: line-through; color: var(--muted); }
+  .todo-list input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+  .todo-list .txt { flex: 1; }
+  .progress-text { font-size: 0.9rem; color: var(--muted); margin-top: 10px; }
+
+  /* 행사 */
+  .events { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .event { border-left: 4px solid var(--accent); background: #f7fafd; padding: 10px 14px; border-radius: 8px; }
+  .event b { display: block; }
+  .event span { color: var(--muted); font-size: 0.85rem; }
+
+  /* 회고 */
+  textarea { width: 100%; min-height: 110px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; resize: vertical; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-bottom: 30px; }
+  .no-print { }
+
+  @media (max-width: 760px) {
+    .day-wrap { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.7rem; }
+  }
+  @media print {
+    body { background: #fff; }
+    header { background: none; color: var(--ink); padding: 10px; }
+    .snow, .no-print { display: none !important; }
+    main { margin-top: 0; }
+    .card { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hero">
+  <h1>❄️ 겨울방학 계획표</h1>
+  <p>알차고 건강한 겨울방학 보내기</p>
+</header>
+
+<main>
+
+  <!-- 기간 -->
+  <section class="card">
+    <h2>📅 방학 기간</h2>
+    <div class="period">
+      <div>
+        <label for="start">시작</label><input type="date" id="start" value="2026-12-24">
+        <label for="end" style="margin-left:12px">끝</label><input type="date" id="end" value="2027-02-28">
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="total">-</b><span>전체 일수</span></div>
+        <div class="stat"><b id="passed">-</b><span>지난 날</span></div>
+        <div class="stat"><b id="dday">-</b><span>개학까지</span></div>
+      </div>
+    </div>
+    <div class="bar"><div id="barFill"></div></div>
+  </section>
+
+  <!-- 목표 -->
+  <section class="card">
+    <h2>🎯 방학 목표</h2>
+    <div class="goals">
+      <div class="goal">
+        <h3>📚 공부</h3>
+        <ul>
+          <li>지난 학기 수학 복습 끝내기</li>
+          <li>다음 학기 예습 (국·영·수)</li>
+          <li>영어 단어 하루 30개</li>
+        </ul>
+      </div>
+      <div class="goal">
+        <h3>💪 건강</h3>
+        <ul>
+          <li>아침 7시 30분 기상 지키기</li>
+          <li>매일 30분 운동하기</li>
+          <li>밤 11시 전 잠자리에 들기</li>
+        </ul>
+      </div>
+      <div class="goal">
+        <h3>📖 독서</h3>
+        <ul>
+          <li>책 10권 읽기</li>
+          <li>읽은 책마다 짧은 독서 기록 남기기</li>
+        </ul>
+      </div>
+      <div class="goal">
+        <h3>🎨 취미 · 경험</h3>
+        <ul>
+          <li>새로운 취미 하나 배우기</li>
+          <li>가족과 여행 또는 나들이</li>
+          <li>스마트폰 하루 2시간 이하</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하루 일과 -->
+  <section class="card">
+    <h2>⏰ 하루 일과표 <small>(평일 기준)</small></h2>
+    <div class="day-wrap">
+      <table class="timetable" id="timetable"></table>
+      <div>
+        <div class="donut" id="donut"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주간 -->
+  <section class="card">
+    <h2>🗓️ 주간 계획 <small>(칸을 클릭하면 직접 고칠 수 있어요 · 자동 저장)</small></h2>
+    <div class="weekly">
+      <table id="weekly">
+        <thead>
+          <tr><th>시간</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th><th class="sun">일</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px" class="no-print"><button class="ghost" id="resetWeekly">↺ 기본값으로 되돌리기</button></div>
+  </section>
+
+  <!-- 체크리스트 -->
+  <section class="card">
+    <h2>✅ 방학 버킷리스트</h2>
+    <div class="todo-add no-print">
+      <select id="todoCat">
+        <option>공부</option><option>건강</option><option>독서</option><option>취미</option><option>기타</option>
+      </select>
+      <input id="todoInput" placeholder="하고 싶은 일을 적어보세요">
+      <button id="todoAdd">추가</button>
+    </div>
+    <ul class="todo-list" id="todoList"></ul>
+    <div class="progress-text" id="todoProgress"></div>
+  </section>
+
+  <!-- 행사 -->
+  <section class="card">
+    <h2>🎉 방학 중 특별한 날</h2>
+    <div class="events">
+      <div class="event"><b>🎄 크리스마스</b><span>12월 25일 (금)</span></div>
+      <div class="event"><b>🔔 새해 첫날</b><span>2027년 1월 1일 (금)</span></div>
+      <div class="event"><b>🧧 설날 연휴</b><span>2월 6일 (토) ~ 2월 9일 (화)</span></div>
+      <div class="event"><b>🎒 개학 준비</b><span>2월 넷째 주 — 준비물·생활리듬 점검</span></div>
+    </div>
+  </section>
+
+  <!-- 회고 -->
+  <section class="card">
+    <h2>📝 메모 · 방학 회고</h2>
+    <textarea id="memo" placeholder="오늘 잘한 점, 아쉬운 점, 다짐 등을 자유롭게 적어보세요. (자동 저장)"></textarea>
+  </section>
+
+  <div style="text-align:center" class="no-print">
+    <button onclick="window.print()">🖨️ 인쇄하기</button>
+  </div>
+</main>
+
+<footer>즐거운 겨울방학 보내세요! ☃️</footer>
+
+<script>
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("vac_" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("vac_" + k, JSON.stringify(v)); } catch {} }
+  };
+
+  /* 눈 내리는 효과 */
+  const hero = document.getElementById("hero");
+  for (let i = 0; i < 24; i++) {
+    const s = document.createElement("span");
+    s.className = "snow";
+    s.textContent = "❄";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.fontSize = 8 + Math.random() * 12 + "px";
+    s.style.animationDuration = 5 + Math.random() * 6 + "s";
+    s.style.animationDelay = -Math.random() * 10 + "s";
+    hero.appendChild(s);
+  }
+
+  /* 기간 & D-day */
+  const startEl = document.getElementById("start");
+  const endEl = document.getElementById("end");
+  startEl.value = store.get("start", startEl.value);
+  endEl.value = store.get("end", endEl.value);
+  function updatePeriod() {
+    const day = 86400000;
+    const s = new Date(startEl.value + "T00:00"), e = new Date(endEl.value + "T00:00");
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const total = Math.round((e - s) / day) + 1;
+    const passed = Math.min(Math.max(Math.round((today - s) / day), 0), total);
+    const left = Math.round((e - today) / day) + 1;
+    document.getElementById("total").textContent = total > 0 ? total + "일" : "-";
+    document.getElementById("passed").textContent = passed + "일";
+    document.getElementById("dday").textContent = left > 0 ? "D-" + left : "개학!";
+    document.getElementById("barFill").style.width = (total > 0 ? passed / total * 100 : 0) + "%";
+    store.set("start", startEl.value); store.set("end", endEl.value);
+  }
+  startEl.addEventListener("change", updatePeriod);
+  endEl.addEventListener("change", updatePeriod);
+  updatePeriod();
+
+  /* 하루 일과표 */
+  const CATS = {
+    study:    { name: "공부", cls: "t-study",    color: "#93c5fd" },
+    exercise: { name: "운동", cls: "t-exercise", color: "#86efac" },
+    hobby:    { name: "취미·독서", cls: "t-hobby", color: "#fcd34d" },
+    rest:     { name: "휴식·수면", cls: "t-rest", color: "#d8b4fe" },
+    life:     { name: "생활", cls: "t-life",     color: "#fca5a5" }
+  };
+  const schedule = [
+    ["07:30", "08:30", "기상 · 세면 · 아침 식사", "life"],
+    ["08:30", "09:00", "가벼운 스트레칭 · 산책", "exercise"],
+    ["09:00", "12:00", "공부 (수학 복습 · 국어 예습)", "study"],
+    ["12:00", "13:00", "점심 식사", "life"],
+    ["13:00", "14:00", "자유 시간", "rest"],
+    ["14:00", "16:00", "공부 (영어 · 단어 30개)", "study"],
+    ["16:00", "17:00", "운동 (줄넘기 · 홈트 · 수영)", "exercise"],
+    ["17:00", "18:30", "취미 활동", "hobby"],
+    ["18:30", "19:30", "저녁 식사 · 가족 시간", "life"],
+    ["19:30", "21:00", "독서", "hobby"],
+    ["21:00", "22:30", "자유 시간 · 하루 정리", "rest"],
+    ["22:30", "07:30", "취침", "rest"]
+  ];
+  const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+  const tt = document.getElementById("timetable");
+  const totals = {};
+  schedule.forEach(([a, b, what, c]) => {
+    let d = mins(b) - mins(a); if (d <= 0) d += 1440;
+    totals[c] = (totals[c] || 0) + d;
+    tt.insertAdjacentHTML("beforeend",
+      `<tr><td>${a} ~ ${b}</td><td>${what}<span class="tag ${CATS[c].cls}">${CATS[c].name}</span></td></tr>`);
+  });
+  let acc = 0; const stops = [];
+  const legend = document.getElementById("legend");
+  Object.entries(CATS).forEach(([k, v]) => {
+    const m = totals[k] || 0; if (!m) return;
+    const from = acc / 1440 * 360; acc += m; const to = acc / 1440 * 360;
+    stops.push(`${v.color} ${from}deg ${to}deg`);
+    const h = Math.floor(m / 60), mm = m % 60;
+    legend.insertAdjacentHTML("beforeend",
+      `<div class="row"><span><i class="sw" style="background:${v.color}"></i>${v.name}</span><b>${h}시간${mm ? " " + mm + "분" : ""}</b></div>`);
+  });
+  document.getElementById("donut").style.background = `conic-gradient(${stops.join(",")})`;
+
+  /* 주간 계획 */
+  const WEEK_DEFAULT = [
+    ["오전",   "영어", "국어", "기하수학", "영어", "영어", "세계사", "기하수학"],
+    ["오후 1", "영어", "수학", "수학", "국어", "수학", "논술", "물리 (과학)"],
+    ["오후 2", "줄넘기", "수영", "홈트", "수영", "수영", "리더짐", "산책"],
+    ["저녁",   "독서", "그림", "구몬", "악기", "영화", "자유시간", "자유시간"]
+  ];
+  const weekBody = document.querySelector("#weekly tbody");
+  function renderWeekly(data) {
+    weekBody.innerHTML = "";
+    data.forEach((row, r) => {
+      const tr = document.createElement("tr");
+      row.forEach((cell, c) => {
+        const td = document.createElement("td");
+        td.textContent = cell;
+        if (c > 0) {
+          td.contentEditable = "true";
+          td.addEventListener("input", () => { data[r][c] = td.textContent; store.set("weekly_v3", data); });
+        }
+        tr.appendChild(td);
+      });
+      weekBody.appendChild(tr);
+    });
+  }
+  // 저장된 주간 계획이 있으면, 직접 고친 다른 칸은 그대로 두고 주말 저녁만 한 번 바꿈
+  const weeklyData = store.get("weekly_v3", JSON.parse(JSON.stringify(WEEK_DEFAULT)));
+  if (!store.get("weekend_evening_free", false)) {
+    weeklyData[3][6] = "자유시간"; weeklyData[3][7] = "자유시간";
+    store.set("weekly_v3", weeklyData); store.set("weekend_evening_free", true);
+  }
+  if (!store.get("friday_pm_update", false)) {
+    weeklyData[1][5] = "수학"; weeklyData[2][5] = "수영";
+    store.set("weekly_v3", weeklyData); store.set("friday_pm_update", true);
+  }
+  if (!store.get("wednesday_update", false)) {
+    weeklyData[1][3] = "수학"; weeklyData[3][3] = "구몬";
+    store.set("weekly_v3", weeklyData); store.set("wednesday_update", true);
+  }
+  renderWeekly(weeklyData);
+  document.getElementById("resetWeekly").onclick = () => {
+    const d = JSON.parse(JSON.stringify(WEEK_DEFAULT));
+    store.set("weekly_v3", d); renderWeekly(d);
+  };
+
+  /* 버킷리스트 */
+  const TODO_DEFAULT = [
+    { cat: "공부", text: "수학 문제집 한 권 끝내기", done: false },
+    { cat: "공부", text: "중학교 3학년 수학 끝내기", done: false },
+    { cat: "공부", text: "영어 단어 1,500개 외우기", done: false },
+    { cat: "독서", text: "책 10권 읽고 독서 기록 쓰기", done: false },
+    { cat: "건강", text: "줄넘기 하루 500개 성공", done: false },
+    { cat: "취미", text: "요리 하나 배워서 가족에게 해주기", done: false },
+    { cat: "기타", text: "눈사람 만들기 ☃️", done: false },
+    { cat: "기타", text: "방 정리 · 새 학기 준비물 챙기기", done: false }
+  ];
+  let todos = store.get("todos", TODO_DEFAULT);
+  // 이미 저장된 목록이 있으면, 기존 체크 상태는 그대로 두고 새 항목만 한 번 추가
+  if (!store.get("added_m3", false)) {
+    const NEW_ITEM = "중학교 3학년 수학 끝내기";
+    if (!todos.some(t => t.text === NEW_ITEM)) {
+      const at = todos.findIndex(t => t.text === "수학 문제집 한 권 끝내기");
+      todos.splice(at >= 0 ? at + 1 : todos.length, 0, { cat: "공부", text: NEW_ITEM, done: false });
+      store.set("todos", todos);
+    }
+    store.set("added_m3", true);
+  }
+  const list = document.getElementById("todoList");
+  function renderTodos() {
+    list.innerHTML = "";
+    todos.forEach((t, i) => {
+      const li = document.createElement("li");
+      if (t.done) li.className = "done";
+      li.innerHTML = `<input type="checkbox" ${t.done ? "checked" : ""}><span class="tag t-${{공부:"study",건강:"exercise",독서:"hobby",취미:"rest",기타:"life"}[t.cat] || "life"}">${t.cat}</span><span class="txt"></span><button class="ghost no-print" title="삭제">✕</button>`;
+      li.querySelector(".txt").textContent = t.text;
+      li.querySelector("input").onchange = e => { t.done = e.target.checked; save(); };
+      li.querySelector("button").onclick = () => { todos.splice(i, 1); save(); };
+      list.appendChild(li);
+    });
+    const done = todos.filter(t => t.done).length;
+    document.getElementById("todoProgress").textContent =
+      todos.length ? `달성: ${done} / ${todos.length} (${Math.round(done / todos.length * 100)}%)` : "아직 항목이 없어요.";
+  }
+  function save() { store.set("todos", todos); renderTodos(); }
+  function addTodo() {
+    const inp = document.getElementById("todoInput");
+    const text = inp.value.trim(); if (!text) return;
+    todos.push({ cat: document.getElementById("todoCat").value, text, done: false });
+    inp.value = ""; save();
+  }
+  document.getElementById("todoAdd").onclick = addTodo;
+  document.getElementById("todoInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addTodo(); });
+  renderTodos();
+
+  /* 메모 */
+  const memo = document.getElementById("memo");
+  memo.value = store.get("memo", "");
+  memo.addEventListener("input", () => store.set("memo", memo.value));
+</script>
+</body>
+</html>

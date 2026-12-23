@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자기소개 | AI 자동화를 배우는 직장인</title>
+  <link rel="stylesheet" href="../site.css">
+<style>
+    :root {
+      --bg: #FBF6EC;
+      --card: #FFFDF8;
+      --line: #E6D9C3;
+      --text: #3A2E26;
+      --muted: #75685B;
+      --red: #B3262E;
+      --red-soft: #F7E1DF;
+      --green: #2F5D3A;
+      --green-soft: #E2EDE1;
+      --gold: #C9A14A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+
+    /* 눈 내리는 효과 */
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .snow span {
+      position: absolute;
+      top: -20px;
+      color: #D9CDB8;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow { display: none; }
+    }
+
+    /* 상단 가랜드 줄 */
+    .garland {
+      position: relative; z-index: 1;
+      height: 10px;
+      background: repeating-linear-gradient(90deg,
+        var(--red) 0 40px, var(--green) 40px 80px, var(--gold) 80px 120px);
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 64px 24px 56px; }
+
+    /* 상단 한 줄 소개 */
+    header { text-align: center; margin-bottom: 64px; }
+    .tree { font-size: 44px; margin-bottom: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFF8E8;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; color: var(--red); }
+    .sub { margin-top: 14px; color: var(--muted); font-size: 17px; }
+
+    /* 관심 분야 카드 */
+    h2 { font-size: 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    h2::before { content: "✦"; color: var(--gold); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+      margin-bottom: 64px;
+    }
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--red);
+      border-radius: 16px;
+      padding: 26px 22px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:nth-child(2) { border-top-color: var(--green); }
+    .card:nth-child(3) { border-top-color: var(--gold); }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(90, 40, 30, .16);
+    }
+    .icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      display: grid; place-items: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .card:nth-child(2) .icon { background: var(--green-soft); }
+    .card:nth-child(3) .icon { background: #F5EBD3; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 15px; color: var(--muted); }
+
+    /* 연락처 */
+    .contact {
+      background: var(--green);
+      color: #FFF8E8;
+      border-radius: 16px;
+      padding: 30px 28px;
+    }
+    .contact p { color: #D8E4D6; margin-bottom: 18px; }
+    .contact ul { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact a {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 248, 232, .35);
+      background: rgba(255, 248, 232, .08);
+      color: #FFF8E8;
+      text-decoration: none;
+      font-size: 15px;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .contact a:hover { background: #FFF8E8; border-color: #FFF8E8; color: var(--green); }
+
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 48px; }
+  </style>
+</head>
+<body>
+  <!-- 공통 메뉴 (모든 페이지 같음) -->
+  <div class="site-header">
+    <div class="site-garland"></div>
+    <nav class="site-inner" aria-label="사이트 메뉴">
+      <a class="site-logo" href="../index.html">🎄 <span class="txt">나의 <b>작품집</b></span></a>
+      <ul>
+        <li><a href="../index.html#about">소개</a></li>
+        <li><a href="../index.html#works">작품</a></li>
+        <li><a href="../index.html#guestbook">방명록</a></li>
+        <li><a class="is-current" href="../first-test/intro.html">자기소개 페이지</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="snow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="tree" aria-hidden="true">🎄</div>
+      <span class="badge">비개발자 · AI 자동화 학습 중</span>
+      <h1>반복되는 일은 AI에게 맡기고,<br><em>더 가치 있는 일</em>에 집중하고 싶은 직장인입니다.</h1>
+      <p class="sub">코드를 몰라도 업무를 바꿀 수 있다는 걸 하나씩 직접 배우고 있어요.</p>
+    </header>
+
+    <section>
+      <h2>관심 분야</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">⚙️</div>
+          <h3>업무 자동화</h3>
+          <p>보고서 정리, 메일 분류, 데이터 취합처럼 매일 반복되는 일을 자동화하는 방법을 익히고 있어요.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💬</div>
+          <h3>AI 프롬프트 활용</h3>
+          <p>Claude 같은 AI에게 원하는 결과를 정확히 얻어내는 질문법과 작업 흐름을 연습하고 있어요.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🌱</div>
+          <h3>노코드 도구</h3>
+          <p>코딩 없이 서비스를 연결하는 노코드 툴로 나만의 작은 업무 도구를 만들어 보고 있어요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>연락처</h2>
+      <p>AI 자동화에 관심 있는 분이라면 언제든 편하게 이야기 나눠요. 메리 크리스마스! 🎁</p>
+      <ul>
+        <li><a href="mailto:your.email@example.com">✉️ your.email@example.com</a></li>
+        <li><a href="#">💼 LinkedIn</a></li>
+        <li><a href="#">📝 블로그</a></li>
+      </ul>
+    </section>
+
+    <footer>© 2026 · AI 자동화를 배우는 중 · Merry Christmas ✨</footer>
+  </div>
+
+  <script>
+    // 눈송이 만들기
+    const snow = document.querySelector('.snow');
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('span');
+      s.textContent = Math.random() < 0.5 ? '❄' : '•';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (8 + Math.random() * 14) + 'px';
+      s.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+      s.style.animationDuration = (8 + Math.random() * 10) + 's';
+      s.style.animationDelay = (-Math.random() * 18) + 's';
+      snow.appendChild(s);
+    }
+  </script>
+</body>
+</html>

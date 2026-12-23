@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 작품 포트폴리오</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 공통 메뉴 (모든 페이지 같음) -->
+  <div class="site-header">
+    <div class="site-garland"></div>
+    <nav class="site-inner" aria-label="사이트 메뉴">
+      <a class="site-logo" href="#about">🎄 <span class="txt">나의 <b>작품집</b></span></a>
+      <ul>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#works">작품</a></li>
+        <li><a href="#guestbook">방명록</a></li>
+        <li><a href="first-test/intro.html">자기소개 페이지</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <!-- 소개 -->
+    <section id="about">
+      <div class="hero">
+        <div class="avatar">🧑‍💻</div>
+        <div>
+          <span class="badge">비개발자 · AI 자동화 학습 중</span>
+          <h1>AI와 함께 <em>직접 만들어 본</em> 작품들을 모았어요</h1>
+          <p>반복되는 일은 AI에게 맡기고, 더 가치 있는 일에 집중하고 싶은 직장인입니다.
+             코드를 몰라도 Claude와 대화하며 게임과 3D 공간을 하나씩 만들어 보고 있어요.</p>
+          <div class="tags">
+            <span>⚙️ 업무 자동화</span>
+            <span>💬 AI 프롬프트 활용</span>
+            <span>🌱 노코드 도구</span>
+            <span>🎮 웹 게임 · 3D</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 작품 카드 -->
+    <section id="works">
+      <div class="eyebrow">WORKS</div>
+      <h2>작품 3개</h2>
+      <p class="lead">카드를 누르면 작품이 새 탭에서 열려요.</p>
+
+      <div class="cards">
+        <a class="card" href="my-arcade/game.html" target="_blank" rel="noopener">
+          <div class="thumb t-game" aria-hidden="true">
+            <div class="bricks">
+              <i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i>
+              <i style="background:#f4a259"></i><i style="background:#f4a259"></i><i></i><i style="background:#f4a259"></i><i style="background:#f4a259"></i><i style="background:#f4a259"></i>
+              <i style="background:#8cd790"></i><i></i><i style="background:#8cd790"></i><i style="background:#8cd790"></i><i></i><i style="background:#8cd790"></i>
+            </div>
+            <div class="ball"></div>
+            <div class="paddle"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-type">2D 게임</span>
+            <h3>벽돌깨기</h3>
+            <p>눈 내리는 밤하늘 아래에서 즐기는 벽돌깨기. 혼자 또는 친구와 둘이 협동해서 벽돌을 모두 깨 보세요.</p>
+            <div class="features"><span>1인 · 2인 협동</span><span>아이템</span><span>멀티볼 · 불꽃 공</span></div>
+            <span class="go">플레이하기 →</span>
+          </div>
+        </a>
+
+        <a class="card" href="my-arcade/home-3d.html" target="_blank" rel="noopener">
+          <div class="thumb t-home" aria-hidden="true">
+            <div class="room"><i></i><i></i><i></i></div>
+            <div class="pin">📍</div>
+          </div>
+          <div class="card-body">
+            <span class="card-type">3D 공간</span>
+            <h3>우리 집 3D 투어</h3>
+            <p>우리 집을 3D로 옮겨 놓았어요. 왼쪽 패널에서 방을 누르면 카메라가 그 방으로 이동해요.</p>
+            <div class="features"><span>Three.js</span><span>방별 이동</span><span>인테리어</span></div>
+            <span class="go">둘러보기 →</span>
+          </div>
+        </a>
+
+        <a class="card" href="3d실습/world.html" target="_blank" rel="noopener">
+          <div class="thumb t-world" aria-hidden="true">
+            <div class="tree" style="left:18px"></div>
+            <div class="tree" style="left:52px; transform:scale(.8); transform-origin:bottom"></div>
+            <div class="cabin"></div>
+            <div class="pond"></div>
+            <div class="kid k1"></div>
+            <div class="kid k2"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-type">3D 월드</span>
+            <h3>어린이들의 술래잡기</h3>
+            <p>나무와 연못, 꽃밭이 있는 숲속 공터. 빨간 고깔모자를 쓴 술래와 아이들이 잡기 놀이를 해요.</p>
+            <div class="features"><span>Three.js</span><span>잡기 놀이 AI</span><span>연못 · 꽃밭</span></div>
+            <span class="go">구경하기 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 방명록 -->
+    <section id="guestbook">
+      <div class="eyebrow">GUESTBOOK</div>
+      <h2>방명록</h2>
+      <p class="lead">작품을 보고 느낀 점을 남겨 주세요. 따뜻한 한마디가 큰 힘이 돼요!</p>
+
+      <div class="guestbook">
+        <form id="gb-form">
+          <label for="nick">닉네임</label>
+          <input id="nick" maxlength="20" placeholder="예) 산타할아버지" required>
+          <label for="msg">소감</label>
+          <textarea id="msg" maxlength="300" placeholder="어떤 작품이 제일 재미있었나요?" required></textarea>
+          <div class="count"><span id="msg-count">0</span> / 300</div>
+          <button type="submit">남기기 ✍️</button>
+          <p class="note">방명록은 이 브라우저에 저장돼요.</p>
+        </form>
+
+        <div class="entries-box">
+          <div class="entries-head">
+            <h3>남겨진 이야기</h3>
+            <span id="entry-total">0개</span>
+          </div>
+          <ul id="entries"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 · AI 자동화를 배우는 중 · Merry Christmas ✨</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
