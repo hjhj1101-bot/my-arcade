@@ -1,6 +1,6 @@
 // index.html 방명록 기능
 const KEY = 'portfolio-guestbook';
-const COLORS = ['#B3262E', '#2F5D3A', '#C9A14A', '#5B7DB1', '#8E5BA8'];
+const COLORS = ['#B4472A', '#3E6B4F', '#2F6E8F', '#9A5B2E', '#8A4F7D'];
 const form = document.getElementById('gb-form');
 const nick = document.getElementById('nick');
 const msg = document.getElementById('msg');
@@ -29,7 +29,7 @@ function render() {
   total.textContent = `${entries.length}개`;
   list.innerHTML = '';
   if (!entries.length) {
-    list.innerHTML = '<li class="empty">아직 방명록이 없어요.<br>첫 번째 이야기를 남겨 주세요! 🎁</li>';
+    list.innerHTML = '<li class="empty">아직 방명록이 없어요.<br>첫 번째 이야기를 남겨 주세요! 🌼</li>';
     return;
   }
   entries.forEach(e => {

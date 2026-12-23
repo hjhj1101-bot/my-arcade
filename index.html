@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>내 작품 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +15,13 @@
   <div class="site-header">
     <div class="site-garland"></div>
     <nav class="site-inner" aria-label="사이트 메뉴">
-      <a class="site-logo" href="#about">🎄 <span class="txt">나의 <b>작품집</b></span></a>
+      <a class="site-logo" href="#about">
+        <svg class="logo-sun" viewBox="0 0 32 32" aria-hidden="true">
+          <g stroke="#F2A541" stroke-width="3" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1l2.8 2.8M23.1 23.1l2.8 2.8M6.1 25.9l2.8-2.8M23.1 8.9l2.8-2.8"/></g>
+          <circle cx="16" cy="16" r="7" fill="#E9714C"/>
+        </svg>
+        <span class="txt">나의 <b>작품집</b></span>
+      </a>
       <ul>
         <li><a href="#about">소개</a></li>
         <li><a href="#works">작품</a></li>
@@ -26,17 +35,20 @@
     <!-- 소개 -->
     <section id="about">
       <div class="hero">
-        <div class="avatar">🧑‍💻</div>
-        <div>
+        <div class="avatar-wrap" aria-hidden="true">
+          <div class="rays"></div>
+          <div class="avatar">🧑‍💻</div>
+        </div>
+        <div class="hero-text">
           <span class="badge">비개발자 · AI 자동화 학습 중</span>
           <h1>AI와 함께 <em>직접 만들어 본</em> 작품들을 모았어요</h1>
           <p>반복되는 일은 AI에게 맡기고, 더 가치 있는 일에 집중하고 싶은 직장인입니다.
              코드를 몰라도 Claude와 대화하며 게임과 3D 공간을 하나씩 만들어 보고 있어요.</p>
           <div class="tags">
-            <span>⚙️ 업무 자동화</span>
-            <span>💬 AI 프롬프트 활용</span>
-            <span>🌱 노코드 도구</span>
-            <span>🎮 웹 게임 · 3D</span>
+            <span class="tg-peach">⚙️ 업무 자동화</span>
+            <span class="tg-sky">💬 AI 프롬프트 활용</span>
+            <span class="tg-sage">🌱 노코드 도구</span>
+            <span class="tg-butter">🎮 웹 게임 · 3D</span>
           </div>
         </div>
       </div>
@@ -49,12 +61,13 @@
       <p class="lead">카드를 누르면 작품이 새 탭에서 열려요.</p>
 
       <div class="cards">
-        <a class="card" href="my-arcade/game.html" target="_blank" rel="noopener">
+        <a class="card c-game" href="my-arcade/game.html" target="_blank" rel="noopener">
           <div class="thumb t-game" aria-hidden="true">
+            <div class="sun"></div>
             <div class="bricks">
-              <i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i><i style="background:#e85d75"></i>
-              <i style="background:#f4a259"></i><i style="background:#f4a259"></i><i></i><i style="background:#f4a259"></i><i style="background:#f4a259"></i><i style="background:#f4a259"></i>
-              <i style="background:#8cd790"></i><i></i><i style="background:#8cd790"></i><i style="background:#8cd790"></i><i></i><i style="background:#8cd790"></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i class="gone"></i><i></i><i></i><i></i>
+              <i></i><i class="gone"></i><i></i><i></i><i class="gone"></i><i></i>
             </div>
             <div class="ball"></div>
             <div class="paddle"></div>
@@ -64,29 +77,33 @@
             <h3>벽돌깨기</h3>
             <p>눈 내리는 밤하늘 아래에서 즐기는 벽돌깨기. 혼자 또는 친구와 둘이 협동해서 벽돌을 모두 깨 보세요.</p>
             <div class="features"><span>1인 · 2인 협동</span><span>아이템</span><span>멀티볼 · 불꽃 공</span></div>
-            <span class="go">플레이하기 →</span>
+            <span class="go">플레이하기 <b aria-hidden="true">→</b></span>
           </div>
         </a>
 
-        <a class="card" href="my-arcade/home-3d.html" target="_blank" rel="noopener">
+        <a class="card c-home" href="my-arcade/home-3d.html" target="_blank" rel="noopener">
           <div class="thumb t-home" aria-hidden="true">
+            <div class="cloud"></div>
             <div class="room"><i></i><i></i><i></i></div>
-            <div class="pin">📍</div>
+            <div class="pin"></div>
           </div>
           <div class="card-body">
             <span class="card-type">3D 공간</span>
             <h3>우리 집 3D 투어</h3>
             <p>우리 집을 3D로 옮겨 놓았어요. 왼쪽 패널에서 방을 누르면 카메라가 그 방으로 이동해요.</p>
             <div class="features"><span>Three.js</span><span>방별 이동</span><span>인테리어</span></div>
-            <span class="go">둘러보기 →</span>
+            <span class="go">둘러보기 <b aria-hidden="true">→</b></span>
           </div>
         </a>
 
-        <a class="card" href="3d실습/world.html" target="_blank" rel="noopener">
+        <a class="card c-world" href="3d실습/world.html" target="_blank" rel="noopener">
           <div class="thumb t-world" aria-hidden="true">
-            <div class="tree" style="left:18px"></div>
-            <div class="tree" style="left:52px; transform:scale(.8); transform-origin:bottom"></div>
+            <div class="sun"></div>
+            <div class="hill"></div>
+            <div class="tree tr1"></div>
+            <div class="tree tr2"></div>
             <div class="cabin"></div>
+            <div class="tree tr3"></div>
             <div class="pond"></div>
             <div class="kid k1"></div>
             <div class="kid k2"></div>
@@ -96,7 +113,7 @@
             <h3>어린이들의 술래잡기</h3>
             <p>나무와 연못, 꽃밭이 있는 숲속 공터. 빨간 고깔모자를 쓴 술래와 아이들이 잡기 놀이를 해요.</p>
             <div class="features"><span>Three.js</span><span>잡기 놀이 AI</span><span>연못 · 꽃밭</span></div>
-            <span class="go">구경하기 →</span>
+            <span class="go">구경하기 <b aria-hidden="true">→</b></span>
           </div>
         </a>
       </div>
@@ -130,7 +147,10 @@
     </section>
   </main>
 
-  <footer>© 2026 · AI 자동화를 배우는 중 · Merry Christmas ✨</footer>
+  <footer>
+    <svg class="foot-wave" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6c10-8 18 8 29 0s18-8 29 0 18 8 29 0 18-8 29 0" fill="none" stroke="#F2A541" stroke-width="3" stroke-linecap="round"/></svg>
+    <p>© 2026 · AI 자동화를 배우는 중</p>
+  </footer>
 
 <script src="script.js"></script>
 </body>
